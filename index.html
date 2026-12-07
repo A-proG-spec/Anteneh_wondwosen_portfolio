@@ -88,102 +88,119 @@
         <section id="skills">
             <h2>Technical Skills</h2>
 
-            <ul>
-                <li>
-                    <strong>Languages</strong>
-                    <ul type="square">
-                        <li>TypeScript</li>
-                        <li>C++</li>
-                        <li>Go</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>Backend</strong>
-                    <ul type="square">
-                        <li>Node.js</li>
-                        <li>Express</li>
-                        <li>NestJS</li>
-                        <li>REST APIs</li>
-                        <li>Gin</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>Frontend</strong>
-                    <ul type="circle">
-                        <li>React</li>
-                        <li>Next.js</li>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>Databases</strong>
-                    <ul>
-                        <li>PostgreSQL</li>
-                        <li>MongoDB</li>
-                        <li>MySQL</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>ORM/ODM</strong>
-                    <ul>
-                        <li>Prisma</li>
-                        <li>Mongoose</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>DevOps</strong>
-                    <ul>
-                        <li>Git</li>
-                        <li>GitHub</li>
-                        <li>Docker</li>
-                        <li>CI/CD</li>
-                    </ul>
-                </li>
-            </ul>
-            <h3>Skill Levels</h3>
-            <p class="skill-row">
-                <label for="lvl-html">HTML</label>
-                <meter id="lvl-html" value="0.8" min="0" max="1">80%</meter>
-            </p>
-            <p class="skill-row">
-                <label for="lvl-python">Python</label>
-                <meter id="lvl-python" value="0.7" min="0" max="1">70%</meter>
-            </p>
-            <p class="skill-row">
-                <label for="lvl-js">JavaScript</label>
-                <meter id="lvl-js" value="0.2" min="0" max="1" low="0.3" high="0.7" optimum="1">20%</meter>
-            </p>
-            <p class="skill-row">
-                <label for="lvl-ts">TypeScript</label>
-                <meter id="lvl-ts" value="0.85" min="0" max="1" low="0.4" high="0.8" optimum="1">85%</meter>
-            </p>
+            <div class="skills-grid">
 
-            <h3>My Learning Roadmap</h3>
-            <ol type="1">
-                <li>HTML structure and content</li>
-                <li>CSS styling and layout</li>
-                <li>JavaScript fundamentals and DOM manipulation</li>
-                <li>Mastering TypeScript and JavaScript</li>
-                <li>Deepening knowledge in Node.js and Express</li>
-                <li>Exploring Go for backend development</li>
-                <li>Enhancing skills in React and Next.js for frontend development</li>
-                <li>Learning advanced database management with PostgreSQL and MongoDB</li>
-                <li>Understanding DevOps practices, including Docker and CI/CD pipelines</li>
-                <li>Building and deploying full-stack applications to production</li>
-            </ol>
+                <!-- Block 1: nested skills list -->
+                <div>
+                    <ul>
+                        <li>
+                            <strong>Languages</strong>
+                            <ul type="square">
+                                <li>TypeScript</li>
+                                <li>C++</li>
+                                <li>Go</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Backend</strong>
+                            <ul type="square">
+                                <li>Node.js</li>
+                                <li>Express</li>
+                                <li>NestJS</li>
+                                <li>REST APIs</li>
+                                <li>Gin</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Frontend</strong>
+                            <ul type="circle">
+                                <li>React</li>
+                                <li>Next.js</li>
+                                <li>HTML</li>
+                                <li>CSS</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>Databases</strong>
+                            <ul>
+                                <li>PostgreSQL</li>
+                                <li>MongoDB</li>
+                                <li>MySQL</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>ORM/ODM</strong>
+                            <ul>
+                                <li>Prisma</li>
+                                <li>Mongoose</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <strong>DevOps</strong>
+                            <ul>
+                                <li>Git</li>
+                                <li>GitHub</li>
+                                <li>Docker</li>
+                                <li>CI/CD</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
 
-            <h3>Tools I Use</h3>
-            <dl>
-                <dt>VS Code</dt>
-                <dd>The code editor I use for every lab and project.</dd>
-                <dt>Chrome DevTools</dt>
-                <dd>Inspects HTML/CSS and helps me debug my web pages.</dd>
-                <dt>Git and GitHub</dt>
-                <dd>Saves versions of my code and shares my projects online.</dd>
-                <dt>Postman</dt>
-                <dd>Tests and documents my REST APIs during development.</dd>
-            </dl>
+                <!-- Block 2: Skill Levels -->
+                <div>
+                    <h3>Skill Levels</h3>
+                    <p class="skill-row">
+                        <label for="lvl-html">HTML</label>
+                        <meter id="lvl-html" value="0.8" min="0" max="1">80%</meter>
+                    </p>
+                    <p class="skill-row">
+                        <label for="lvl-python">Python</label>
+                        <meter id="lvl-python" value="0.7" min="0" max="1">70%</meter>
+                    </p>
+                    <p class="skill-row">
+                        <label for="lvl-js">JavaScript</label>
+                        <meter id="lvl-js" value="0.2" min="0" max="1" low="0.3" high="0.7" optimum="1">20%</meter>
+                    </p>
+                    <p class="skill-row">
+                        <label for="lvl-ts">TypeScript</label>
+                        <meter id="lvl-ts" value="0.85" min="0" max="1" low="0.4" high="0.8" optimum="1">85%</meter>
+                    </p>
+                </div>
+
+                <!-- Block 3: Learning Roadmap -->
+                <div>
+                    <h3>My Learning Roadmap</h3>
+                    <ol type="1">
+                        <li>HTML structure and content</li>
+                        <li>CSS styling and layout</li>
+                        <li>JavaScript fundamentals and DOM manipulation</li>
+                        <li>Mastering TypeScript and JavaScript</li>
+                        <li>Deepening knowledge in Node.js and Express</li>
+                        <li>Exploring Go for backend development</li>
+                        <li>Enhancing skills in React and Next.js for frontend development</li>
+                        <li>Learning advanced database management with PostgreSQL and MongoDB</li>
+                        <li>Understanding DevOps practices, including Docker and CI/CD pipelines</li>
+                        <li>Building and deploying full-stack applications to production</li>
+                    </ol>
+                </div>
+
+                <!-- Block 4: Tools I Use -->
+                <div>
+                    <h3>Tools I Use</h3>
+                    <dl>
+                        <dt>VS Code</dt>
+                        <dd>The code editor I use for every lab and project.</dd>
+                        <dt>Chrome DevTools</dt>
+                        <dd>Inspects HTML/CSS and helps me debug my web pages.</dd>
+                        <dt>Git and GitHub</dt>
+                        <dd>Saves versions of my code and shares my projects online.</dd>
+                        <dt>Postman</dt>
+                        <dd>Tests and documents my REST APIs during development.</dd>
+                    </dl>
+                </div>
+
+            </div>
         </section>
 
         <section id="projects">
