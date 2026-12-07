@@ -2,13 +2,6 @@
    Portfolio stylesheet — Anteneh Wondwosen
    ========================================== */
 
-/* Palette
-   Primary #1f5fa8 (blue, same as the logo)
-   Dark    #22313f (text)
-   Accent  hsl(37, 91%, 55%) (orange)
-   Light   #f4f6f9 (page background)
-*/
-
 /* ---------- Variables ---------- */
 :root {
     --primary: #1f5fa8;
@@ -22,32 +15,7 @@
     --overlay: rgba(255, 255, 255, 0.88);
     --glow: #fff3dc;
     --space: 1rem;
-}
-/* ----- Lab 26: Responsive design ----- */
-
-img {
-    max-width: 100%;    /* never wider than its container */
-    height: auto;
-}
-
-fieldset {
-    min-width: 0;       /* fieldsets refuse to shrink below content by default */
-}
-
-input,
-select,
-textarea {
-    max-width: 100%;
-}
-
-table {
-    display: block;
-    overflow-x: auto;   /* wide academic table scrolls instead of breaking layout */
-    max-width: 100%;
-}
-
-pre {
-    max-width: 100%;
+    --radius: 0.5rem;
 }
 
 /* ---------- Reset ---------- */
@@ -61,7 +29,7 @@ html {
 }
 
 body {
-    background-color: #f4f6f9;
+    background-color: var(--bg);
     color: var(--text);
     font-family: 'Poppins', Arial, sans-serif;
     font-size: 1rem;
@@ -79,7 +47,7 @@ h3 {
 }
 
 h1 {
-    color: #1f5fa8;
+    color: var(--primary);
     font-size: 2.5rem;
     text-align: center;
     font-weight: 700;
@@ -87,7 +55,7 @@ h1 {
 }
 
 h2 {
-    color: rgb(31, 95, 168);
+    color: var(--primary);
     font-size: 1.8rem;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -95,7 +63,7 @@ h2 {
 }
 
 h3 {
-    color: hsl(212, 69%, 39%);
+    color: var(--primary);
     font-size: 1.2rem;
 }
 
@@ -106,7 +74,7 @@ mark {
 }
 
 a {
-    color: #1f5fa8;
+    color: var(--primary);
     text-decoration: none;
 }
 
@@ -130,28 +98,30 @@ pre {
 }
 
 .btn {
-    background-color: #1f5fa8;
-    background-image: linear-gradient(#1f5fa8, #174a84);
+    background-color: var(--primary);
+    background-image: linear-gradient(var(--primary), #174a84);
     color: white;
     font-family: inherit;
     font-size: 1rem;
     border: none;
+    border-radius: var(--radius);
     cursor: pointer;
     padding: 0.6rem 1.2rem;
     margin: 0.5rem 0.25rem 0 0;
 }
 
 .btn-secondary {
-    background-color: #5a6b7d;
-    background-image: linear-gradient(#5a6b7d, #445566);
+    background-color: var(--muted);
+    background-image: linear-gradient(var(--muted), #445566);
 }
 
 .card {
     background-color: var(--surface);
     padding: 1rem 1.5rem;
     margin: 1rem 0;
-    border: 1px solid #d5dde8;
-    border-left: 4px solid hsl(37, 91%, 55%);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
 }
 
 .card img,
@@ -159,32 +129,6 @@ video {
     display: block;
     max-width: 100%;
     height: auto;
-}
-
-
-
-.screenshot {
-    float: left;
-    width: 45%;
-    margin: 0 1.5rem 1rem 0;
-}
-
-.card h3,
-.card details {
-    clear: both;
-    /* start below the floated image */
-}
-
-.card {
-    overflow: auto;
-    /* the card grows to wrap around its floated image */
-}
-
-pre {
-    background-color: #22313f;
-    color: #e4e9f0;
-    padding: 1rem;
-    overflow: auto;
 }
 
 .card img {
@@ -218,7 +162,7 @@ header {
     padding: 2rem 1rem;
     background-image:
         url("../images/pattern.png"),
-        linear-gradient(135deg, #1f5fa8, #0b2d55);
+        linear-gradient(135deg, var(--primary), var(--primary-dark));
     color: white;
 }
 
@@ -251,8 +195,8 @@ nav a:hover {
 }
 
 header .btn {
-    background-color: hsl(37, 91%, 55%);
-    background-image: linear-gradient(hsl(37, 91%, 55%), hsl(37, 91%, 45%));
+    background-color: var(--accent);
+    background-image: linear-gradient(var(--accent), hsl(37, 91%, 45%));
     color: #22313f;
 }
 
@@ -267,148 +211,6 @@ header img {
     border-radius: 50%;
 }
 
-/* -------- Lab 22: Position, z-index, centring -------- */
-
-body>nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background-color: #0b2d55;
-    text-align: center;
-    padding: 0.5rem;
-}
-
-a.back-to-top {
-    position: fixed;
-    bottom: 1.5rem;
-    right: 1.5rem;
-    z-index: 100;
-    background-color: hsl(37, 91%, 55%);
-    color: #22313f;
-    padding: 0.5rem 1rem;
-    font-weight: 600;
-}
-
-.card {
-    position: relative;
-}
-
-.badge {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    background-color: hsl(37, 91%, 55%);
-    color: #22313f;
-    font-size: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 1rem;
-}
-
-.thanks-page {
-    position: relative;
-    min-height: 60vh;
-    /* 60% of the window height */
-}
-
-.thanks-box {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 420px;
-    padding: 2rem;
-    background-color: var(--surface);
-    border: 1px solid #d5dde8;
-    text-align: center;
-}
-
-/* -------- Lab 23: Flexbox -------- */
-
-header {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
-}
-
-#logo,
-header img {
-    margin: 0;
-    /* flexbox handles the centring now */
-}
-
-.hero-text,
-.hero-text h1,
-.hero-text .tagline {
-    text-align: left;
-}
-
-.hero-text h1 {
-    margin: 0 0 0.5rem;
-}
-
-body>nav {
-    display: flex;
-    flex-flow: row wrap;
-    /* direction + wrap in one line */
-    justify-content: center;
-}
-
-footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    /* first item left, last item right */
-    align-items: center;
-}
-
-footer p {
-    margin: 0.25rem 0;
-}
-
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-
-.contact-links p {
-    margin: 0;
-    padding: 0.4rem 0.8rem;
-    background-color: var(--surface);
-    border: 1px solid #d5dde8;
-}
-
-/* Your turn: Skill Levels rows as flex rows */
-.skill-row {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-/* ----- Lab 24: Grid ----- */
-
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-}
-
-.project-grid .card {
-    margin: 0;
-    /* the gap does the spacing now */
-}
-
-.skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2rem;
-    row-gap: 1rem;
-}
-
 /* ---------- Sections ---------- */
 
 section,
@@ -418,7 +220,7 @@ aside {
 }
 
 aside {
-    border-left: 6px solid hsl(37, 91%, 55%);
+    border-left: 6px solid var(--accent);
     background-image: radial-gradient(circle at top left, var(--glow), var(--surface) 70%);
 }
 
@@ -431,7 +233,6 @@ aside {
     background-attachment: fixed;
 }
 
-
 nav a {
     font-weight: 600;
     text-transform: uppercase;
@@ -439,7 +240,7 @@ nav a {
     display: inline-block;
     padding: 0.5rem 1rem;
     margin: 0.25rem;
-    border: 2px solid #1f5fa8;
+    border: 2px solid var(--primary);
 }
 
 .card>p {
@@ -462,10 +263,12 @@ input[type="number"],
 input[type="date"],
 select,
 textarea {
-    border: 2px solid #1f5fa8;
+    border: 2px solid var(--primary);
     font-family: inherit;
     font-size: 1rem;
     padding: 0.4rem;
+    background-color: var(--surface);
+    color: var(--text);
 }
 
 abbr[title] {
@@ -481,7 +284,7 @@ abbr[title] {
 fieldset {
     margin: 0 0 1rem;
     padding: 1rem;
-    border: 2px solid #d5dde8;
+    border: 2px solid var(--border);
 }
 
 label[for^="lvl"] {
@@ -509,7 +312,7 @@ a[download]::before {
 
 h2::before {
     content: "// ";
-    color: hsl(37, 91%, 55%);
+    color: var(--accent);
 }
 
 h2+p::first-line {
@@ -519,7 +322,7 @@ h2+p::first-line {
 /* ---------- Link states ---------- */
 
 a:link {
-    color: #1f5fa8;
+    color: var(--primary);
 }
 
 a:visited {
@@ -561,7 +364,7 @@ table {
 
 th,
 td {
-    border: 1px solid #c5d0de;
+    border: 1px solid var(--border);
     padding: 0.5rem 0.75rem;
 }
 
@@ -581,14 +384,208 @@ ul ul {
 dialog::backdrop {
     background-color: rgba(11, 45, 85, 0.6);
 }
-/* Tablet and below: project grid 2 columns, skills still 2 */
+
+/* ============================================
+   Chapter 3 Part II
+   ============================================ */
+
+/* ---------- Lab 21: Float and overflow ---------- */
+
+.screenshot {
+    float: left;
+    width: 45%;
+    margin: 0 1.5rem 1rem 0;
+}
+
+.card h3,
+.card details {
+    clear: both;
+}
+
+.card {
+    overflow: auto;
+}
+
+pre {
+    background-color: #22313f;
+    color: #e4e9f0;
+    padding: 1rem;
+    overflow: auto;
+}
+
+/* -------- Lab 22: Position, z-index, centring -------- */
+
+body>nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--primary-dark);
+    text-align: center;
+    padding: 0.5rem;
+}
+
+a.back-to-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    background-color: var(--accent);
+    color: #22313f;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+}
+
+.card {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: var(--accent);
+    color: #22313f;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+}
+
+.thanks-page {
+    position: relative;
+    min-height: 60vh;
+}
+
+.thanks-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 420px;
+    padding: 2rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+/* -------- Lab 23: Flexbox -------- */
+
+header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+#logo,
+header img {
+    margin: 0;
+}
+
+.hero-text,
+.hero-text h1,
+.hero-text .tagline {
+    text-align: left;
+}
+
+.hero-text h1 {
+    margin: 0 0 0.5rem;
+}
+
+body>nav {
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer p {
+    margin: 0.25rem 0;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.contact-links p {
+    margin: 0;
+    padding: 0.4rem 0.8rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ----- Lab 24: Grid ----- */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.project-grid .card {
+    margin: 0;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+    row-gap: 1rem;
+}
+
+/* ----- Lab 26: Responsive design ----- */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+fieldset {
+    min-width: 0;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+pre {
+    max-width: 100%;
+}
+
+/* Tablet and below: project grid 2 columns */
 @media (max-width: 900px) {
     .project-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Phone: single column everywhere, stacked header, smaller type */
+/* Phone: single column everywhere, stacked header */
 @media (max-width: 600px) {
     html {
         font-size: 15px;
@@ -615,7 +612,7 @@ dialog::backdrop {
         text-align: center;
     }
 
-    body > nav a {
+    body>nav a {
         padding: 0.4rem 0.6rem;
         font-size: 0.8rem;
     }
@@ -648,10 +645,11 @@ dialog::backdrop {
         padding: 1.5rem;
     }
 }
+
 /* ----- Dark mode (automatic, from the device setting) ----- */
 @media (prefers-color-scheme: dark) {
     :root {
-        --primary: #4a90d9;          /* lighter blue for contrast on dark */
+        --primary: #4a90d9;
         --primary-dark: #0a1f38;
         --text: #e4e9f0;
         --muted: #a7b4c4;
@@ -662,21 +660,99 @@ dialog::backdrop {
         --glow: #2a2416;
     }
 
-    /* Keep dark text on the orange accent (buttons, badge, back-to-top) */
     .badge,
     a.back-to-top,
     header .btn {
         color: #22313f;
     }
 
-    /* Footer / code box already use #22313f background — fine in dark mode */
     pre {
         background-color: #0a1219;
         color: #e4e9f0;
     }
 
-    /* Dialog backdrop a bit darker */
     dialog::backdrop {
         background-color: rgba(0, 0, 0, 0.7);
+    }
+}
+
+/* ---------- Lab 27: Transitions and animations ---------- */
+
+.btn,
+nav a {
+    transition: background-color 0.3s ease;
+}
+
+.card img {
+    transition: opacity 0.3s ease;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-text {
+    animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#logo {
+    animation: spin 1s ease-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.badge {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ----- Respect visitors who turn motion off ----- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }
