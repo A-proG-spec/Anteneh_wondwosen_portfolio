@@ -120,6 +120,32 @@ video {
     height: auto;
 }
 
+
+
+.screenshot {
+    float: left;
+    width: 45%;
+    margin: 0 1.5rem 1rem 0;
+}
+
+.card h3,
+.card details {
+    clear: both;
+    /* start below the floated image */
+}
+
+.card {
+    overflow: auto;
+    /* the card grows to wrap around its floated image */
+}
+
+pre {
+    background-color: #22313f;
+    color: #e4e9f0;
+    padding: 1rem;
+    overflow: auto;
+}
+
 .card img {
     opacity: 0.85;
 }
@@ -222,7 +248,6 @@ aside {
     background-attachment: fixed;
 }
 
-/* ---------- Combinators ---------- */
 
 nav a {
     font-weight: 600;
